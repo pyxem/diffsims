@@ -18,6 +18,15 @@ Added
   notably element symbol followed by oxidation number as found in CIF files
   recently pulled from `ICSD <https://icsd.fiz-karlsruhe.de/>`_ (#245).
 
+Changed
+-------
+
+- Replaced deprecated ``diffpy.structure`` ``Lattice`` and symmetry calls
+  (``setLatPar()``, ``abcABG()``, ``expandPosition()``, and ``GetSpaceGroup()``)
+  with ``set_latt_parms()``, ``cell_parms()``, ``expand_position()``, and
+  ``get_space_group()``, with compatibility fallbacks for
+  ``diffpy.structure < 3.4.0``.
+
 2025-06-02 - version 0.7.0
 ==========================
 

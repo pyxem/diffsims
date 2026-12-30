@@ -17,6 +17,7 @@
 # along with diffsims.  If not, see <http://www.gnu.org/licenses/>.
 
 from diffsims.crystallography import ReciprocalLatticeVector
+from diffsims.utils._diffpy_compat import set_lattice_parameters
 import numpy as np
 from orix.vector.miller import _transform_space
 from orix.quaternion import Rotation
@@ -155,7 +156,7 @@ class DiffractingVector(ReciprocalLatticeVector):
         br = new_phase.structure.lattice.baserot
         # In case the base rotation is set already
         new_br = br @ rotation.to_matrix().squeeze()
-        new_phase.structure.lattice.setLatPar(baserot=new_br)
+        set_lattice_parameters(new_phase.structure.lattice, baserot=new_br)
         # rotate vectors
         vecs = ~rotation * self.to_miller()
         return ReciprocalLatticeVector(new_phase, xyz=vecs.data)

@@ -1,5 +1,6 @@
 from diffsims.crystallography import ReciprocalLatticeVector
 from diffsims.crystallography._diffracting_vector import DiffractingVector
+from diffsims.utils._diffpy_compat import set_lattice_parameters
 from orix.quaternion import Rotation
 
 import pytest
@@ -49,7 +50,9 @@ class TestDiffractingVector:
         rot = Rotation.from_euler([90, 90, 0], degrees=True)
         rotated_vectors = (~rot * rlv.to_miller()).data
         ferrite_phase2 = ferrite_phase.deepcopy()
-        ferrite_phase2.structure.lattice.setLatPar(baserot=rot.to_matrix()[0])
+        set_lattice_parameters(
+            ferrite_phase2.structure.lattice, baserot=rot.to_matrix()[0]
+        )
         dv = DiffractingVector(ferrite_phase2, xyz=rotated_vectors)
         assert np.allclose(rlv.hkl, dv.hkl)
 

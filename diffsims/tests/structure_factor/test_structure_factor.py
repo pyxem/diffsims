@@ -16,8 +16,8 @@
 # You should have received a copy of the GNU General Public License
 # along with diffsims.  If not, see <http://www.gnu.org/licenses/>.
 
-from diffpy.structure.spacegroups import GetSpaceGroup
 from diffpy.structure import Atom, Lattice, Structure
+from diffsims.utils._diffpy_compat import get_space_group
 import numpy as np
 from orix.crystal_map import Phase
 import pytest
@@ -74,7 +74,7 @@ sic4h = Phase(
 def test_find_asymmetric_positions(positions, space_group, desired_asymmetric):
     assert np.allclose(
         find_asymmetric_positions(
-            positions=positions, space_group=GetSpaceGroup(space_group)
+            positions=positions, space_group=get_space_group(space_group)
         ),
         desired_asymmetric,
     )
