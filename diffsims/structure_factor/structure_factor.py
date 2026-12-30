@@ -16,7 +16,8 @@
 # You should have received a copy of the GNU General Public License
 # along with diffsims.  If not, see <http://www.gnu.org/licenses/>.
 
-from diffpy.structure.symmetryutilities import expandPosition, SymmetryConstraints
+from diffpy.structure.symmetryutilities import SymmetryConstraints
+from diffsims.utils._diffpy_compat import expand_position
 import numpy as np
 from scipy.constants import c, e, h, physical_constants
 
@@ -92,7 +93,7 @@ def get_kinematical_structure_factor(phase, hkl, scattering_parameter):
         f = get_kinematical_atomic_scattering_factor(atom, scattering_parameter)
 
         # Loop over all atoms in the orbit
-        equiv_pos = expandPosition(spacegroup=space_group, xyz=atom.xyz)[0]
+        equiv_pos = expand_position(spacegroup=space_group, xyz=atom.xyz)[0]
         for xyz in equiv_pos:
             arg = 2 * np.pi * np.sum(hkl * xyz)
             structure_factor += f * (np.cos(arg) - (np.sin(arg) * 1j))
@@ -159,7 +160,7 @@ def get_doyleturner_structure_factor(
         )
 
         # Loop over all atoms in the orbit
-        equiv_pos = expandPosition(spacegroup=space_group, xyz=atom.xyz)[0]
+        equiv_pos = expand_position(spacegroup=space_group, xyz=atom.xyz)[0]
         for xyz in equiv_pos:
             arg = 2 * np.pi * np.sum(hkl * xyz)
             structure_factor += f * np.exp(-arg * 1j)

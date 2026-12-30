@@ -24,6 +24,10 @@ from orix.vector import Miller, Vector3d
 import pytest
 
 from diffsims.crystallography import ReciprocalLatticeVector
+from diffsims.utils._diffpy_compat import (
+    get_cell_parameters,
+    set_lattice_parameters,
+)
 from diffsims.crystallography.reciprocal_lattice_vector import _get_set_per_hkl
 
 
@@ -140,8 +144,8 @@ class TestReciprocalLatticeVector:
         assert rlv.phase.space_group.number == rlv[0].phase.space_group.number
         assert rlv.phase.point_group.name == rlv[10:15].phase.point_group.name
         assert np.allclose(
-            rlv.phase.structure.lattice.abcABG(),
-            rlv[20:23].phase.structure.lattice.abcABG(),
+            get_cell_parameters(rlv.phase.structure.lattice),
+            get_cell_parameters(rlv[20:23].phase.structure.lattice),
         )
 
     def test_get_hkil(self, silicon_carbide_phase):
@@ -532,7 +536,7 @@ class TestOverwrittenObject3d:
         assert rlv2.shape == (6, 2)
 
         rlv3 = self.vector.deepcopy()
-        rlv3.phase.structure.lattice.setLatPar(a=2)
+        set_lattice_parameters(rlv3.phase.structure.lattice, a=2)
         assert not self.vector._compatible_with(rlv3)
         with pytest.raises(ValueError):
             _ = ReciprocalLatticeVector.stack((self.vector, rlv3))

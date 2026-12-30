@@ -19,8 +19,8 @@
 from collections import defaultdict
 from copy import deepcopy
 
-from diffpy.structure.symmetryutilities import expandPosition
 from diffpy.structure import Structure
+from diffsims.utils._diffpy_compat import expand_position
 import numba as nb
 import numpy as np
 from orix.vector import Miller, Vector3d
@@ -1643,7 +1643,7 @@ def _expand_unit_cell(space_group, structure):
         for atom2 in new_structure:
             equal.append(_atom_eq(atom, atom2))
         if not any(equal):
-            new_positions = expandPosition(space_group, atom.xyz)[0]
+            new_positions = expand_position(space_group, atom.xyz)[0]
             for new_position in new_positions:
                 new_atom = deepcopy(atom)
                 new_atom.xyz = new_position

@@ -26,6 +26,7 @@ credits = [
     "Dieter Weber",
     "Tomas Ostasevicius",
     "Eirik Opheim",
+    "Junhao Chen",
 ]
 license = "GPLv3+"
 maintainer = "Duncan Johnstone, Phillip Crout, Håkon Wiik Ånes, Carter Francis"
